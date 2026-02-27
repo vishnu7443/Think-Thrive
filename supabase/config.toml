@@ -1,0 +1,4 @@
+project_id = "gptgijhhzmfpjwnjykjy"
+
+[functions.analyze-content]
+verify_jwt = false

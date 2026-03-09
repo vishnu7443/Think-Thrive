@@ -26,7 +26,7 @@ export const AppLayout = ({ children }: { children: React.ReactNode }) => {
             <div className="bg-primary/20 border border-primary/30 rounded-lg p-1.5 flex items-center justify-center shadow-glow">
               <BookOpen className="h-5 w-5 text-primary" />
             </div>
-            <span className="font-heading text-xl font-bold text-foreground">SmartStudy</span>
+            <span className="font-heading text-xl font-bold text-foreground">SmartStudy <span className="text-xs text-primary/70 font-medium ml-1">by Byte blazers</span></span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-2 relative z-10">
@@ -50,21 +50,25 @@ export const AppLayout = ({ children }: { children: React.ReactNode }) => {
             })}
           </nav>
 
-          <div className="flex items-center gap-4 relative z-10">
-            <div className="hidden sm:flex flex-col items-end mr-2">
-              <span className="text-sm font-medium text-primary">
+          <div className="flex items-center gap-2 sm:gap-4 relative z-10">
+            <div className="flex flex-col items-end mr-1 sm:mr-2">
+              <span className="hidden sm:inline text-sm font-medium text-primary truncate max-w-[150px]">
                 {user?.email}
               </span>
-              <div className="flex items-center gap-2 text-xs text-muted-foreground mt-0.5">
-                <span className="font-semibold px-1.5 py-0.5 rounded bg-secondary/50 border border-border">
+              <div className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs text-muted-foreground mt-0.5">
+                <motion.span
+                  initial={{ scale: 0.9, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  className="font-bold px-1.5 py-0.5 rounded bg-secondary/80 border border-primary/20 text-primary shadow-glow-sm"
+                >
                   {credits} Credits
-                </span>
-                <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">
+                </motion.span>
+                <span className="hidden xs:inline px-1.5 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">
                   {currentPlan}
                 </span>
               </div>
             </div>
-            <Button variant="ghost" size="sm" onClick={signOut} className="gap-2 text-muted-foreground hover:text-destructive hover:bg-destructive/10">
+            <Button variant="ghost" size="sm" onClick={signOut} className="h-8 w-8 sm:h-9 sm:w-auto sm:px-3 p-0 sm:gap-2 text-muted-foreground hover:text-destructive hover:bg-destructive/10">
               <LogOut className="h-4 w-4" />
               <span className="hidden sm:inline font-medium">Sign Out</span>
             </Button>

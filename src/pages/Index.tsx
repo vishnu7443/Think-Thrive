@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { BookOpen, Brain, FileText, BarChart3, ArrowRight, ShieldCheck, Layers, Link as LinkIcon, FileImage, FileCode, CheckCircle2, Zap } from "lucide-react";
@@ -7,8 +7,18 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 
 export default function Index() {
-  const { user } = useAuth();
-  const [userCount, setUserCount] = useState<number>(16000000);
+  const { user, loading } = useAuth();
+  const navigate = useNavigate();
+  const [userCount, setUserCount] = useState<number>(542);
+
+  // Removing automatic redirect to allow users to see the landing page
+  /*
+  useEffect(() => {
+    if (!loading && user) {
+      navigate("/dashboard");
+    }
+  }, [user, loading, navigate]);
+  */
 
   useEffect(() => {
     const fetchUserCount = async () => {
@@ -17,7 +27,7 @@ export default function Index() {
         .select('*', { count: 'exact', head: true });
 
       if (count !== null) {
-        setUserCount(16000000 + count);
+        setUserCount(542 + count);
       }
     };
     fetchUserCount();
@@ -130,7 +140,7 @@ export default function Index() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Step 1 */}
             <div className="bg-[#facc15]/10 border border-[#facc15]/20 rounded-[2rem] p-8 flex flex-col h-[400px]">
-              <div className="flex-1 flex items-center justify-center">
+              <div className="h-[220px] flex items-center justify-center">
                 <div className="grid grid-cols-3 gap-3 bg-[#facc15]/20 p-6 rounded-3xl w-[180px] h-[180px]">
                   {Array.from({ length: 9 }).map((_, i) => (
                     <div key={i} className="w-full h-full rounded-full bg-[#facc15] shadow-[0_4px_10px_rgba(250,204,21,0.3)] flex items-center justify-center">
@@ -152,28 +162,28 @@ export default function Index() {
 
             {/* Step 2 */}
             <div className="bg-[#4f46e5]/10 border border-[#4f46e5]/20 rounded-[2rem] p-8 flex flex-col h-[400px]">
-              <div className="flex-1 flex flex-col gap-3 justify-center">
-                <div className="bg-[#4f46e5]/20 border border-[#4f46e5]/30 rounded-2xl p-4 flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#4f46e5] flex items-center justify-center shadow-[0_4px_10px_rgba(79,70,229,0.3)]">
-                    <Brain className="w-5 h-5 text-white" />
+              <div className="h-[220px] flex flex-col justify-center items-center gap-2">
+                <div className="bg-[#4f46e5]/20 border border-[#4f46e5]/30 rounded-2xl p-3 flex items-center gap-4 w-full max-w-[240px]">
+                  <div className="w-8 h-8 rounded-xl bg-[#4f46e5] flex items-center justify-center shadow-[0_4px_10px_rgba(79,70,229,0.3)]">
+                    <Brain className="w-4 h-4 text-white" />
                   </div>
                   <div className="flex flex-col gap-2">
                     <div className="h-2 w-24 bg-[#4f46e5]/40 rounded-full" />
                     <div className="h-2 w-16 bg-[#4f46e5]/20 rounded-full" />
                   </div>
                 </div>
-                <div className="bg-[#4f46e5]/20 border border-[#4f46e5]/30 rounded-2xl p-4 flex items-center gap-4 w-[85%]">
-                  <div className="w-10 h-10 rounded-xl bg-[#4f46e5] flex items-center justify-center shadow-[0_4px_10px_rgba(79,70,229,0.3)]">
-                    <CheckCircle2 className="w-5 h-5 text-white" />
+                <div className="bg-[#4f46e5]/20 border border-[#4f46e5]/30 rounded-2xl p-3 flex items-center gap-4 w-[90%] max-w-[220px]">
+                  <div className="w-8 h-8 rounded-xl bg-[#4f46e5] flex items-center justify-center shadow-[0_4px_10px_rgba(79,70,229,0.3)]">
+                    <CheckCircle2 className="w-4 h-4 text-white" />
                   </div>
                   <div className="flex flex-col gap-2">
                     <div className="h-2 w-20 bg-[#4f46e5]/40 rounded-full" />
                     <div className="h-2 w-12 bg-[#4f46e5]/20 rounded-full" />
                   </div>
                 </div>
-                <div className="bg-[#4f46e5]/20 border border-[#4f46e5]/30 rounded-2xl p-4 flex items-center gap-4 w-[95%]">
-                  <div className="w-10 h-10 rounded-xl bg-[#4f46e5] flex items-center justify-center shadow-[0_4px_10px_rgba(79,70,229,0.3)]">
-                    <Layers className="w-5 h-5 text-white" />
+                <div className="bg-[#4f46e5]/20 border border-[#4f46e5]/30 rounded-2xl p-3 flex items-center gap-4 w-[95%] max-w-[230px]">
+                  <div className="w-8 h-8 rounded-xl bg-[#4f46e5] flex items-center justify-center shadow-[0_4px_10px_rgba(79,70,229,0.3)]">
+                    <Layers className="w-4 h-4 text-white" />
                   </div>
                   <div className="flex flex-col gap-2">
                     <div className="h-2 w-28 bg-[#4f46e5]/40 rounded-full" />
@@ -190,7 +200,7 @@ export default function Index() {
 
             {/* Step 3 */}
             <div className="bg-[#e11d48]/10 border border-[#e11d48]/20 rounded-[2rem] p-8 flex flex-col h-[400px]">
-              <div className="flex-1 flex items-end justify-center gap-3 pb-8">
+              <div className="h-[220px] flex items-end justify-center gap-3 pb-8">
                 <div className="w-14 h-24 bg-[#e11d48]/60 rounded-t-2xl shadow-[0_-4px_15px_rgba(225,29,72,0.2)]" />
                 <div className="w-14 h-40 bg-[#e11d48] rounded-t-2xl shadow-[0_-4px_15px_rgba(225,29,72,0.4)] flex justify-center pt-4">
                   <BarChart3 className="w-6 h-6 text-white" />
@@ -234,7 +244,7 @@ export default function Index() {
                 </div>
                 <div className="flex flex-col">
                   <div className="text-white font-bold text-sm">ASWIN</div>
-                  <div className="text-primary text-[10px] font-bold tracking-widest uppercase mt-0.5">DIRECTOR OF STUDY.CO</div>
+                  <div className="text-primary text-[10px] font-bold tracking-widest uppercase mt-0.5">DIRECTOR OF BYTE BLAZERS</div>
                 </div>
               </div>
             </div>
@@ -251,14 +261,13 @@ export default function Index() {
               <div className="text-xs font-bold uppercase tracking-widest text-[#a16207]">Students ready to connect</div>
             </div>
 
-            {/* Dark Quote Box 2 */}
-            <div className="col-span-1 md:col-span-4 row-span-1 bg-[#1a1525] border border-white/5 rounded-[2rem] p-6 flex items-center gap-4 shadow-xl">
-              <div className="w-12 h-12 bg-emerald-500/20 rounded-full border-2 border-emerald-500 flex items-center justify-center shrink-0">
-                <Brain className="w-6 h-6 text-emerald-500" />
-              </div>
-              <div className="flex flex-col">
-                <div className="text-white font-bold text-sm">DHINESH</div>
-                <div className="text-emerald-500 text-[10px] font-bold tracking-widest uppercase mt-0.5">TOP PERFORMER</div>
+            {/* Premium Quote Box */}
+            <div className="col-span-1 md:col-span-4 row-span-1 bg-[#1a1525] border border-white/5 rounded-[2rem] p-6 flex flex-col justify-center shadow-xl">
+              <p className="text-slate-400 text-sm italic leading-relaxed">
+                "Excellence is not a destination, it's a continuous journey of learning and adaptation."
+              </p>
+              <div className="mt-2 text-primary text-[10px] font-bold tracking-widest uppercase italic">
+                — Empowering the Next Generation of Thinkers
               </div>
             </div>
 
@@ -269,6 +278,57 @@ export default function Index() {
                   <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
                 </svg>
               ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Pricing Section */}
+        <div id="pricing" className="w-full max-w-6xl mx-auto px-4 mt-24 pb-20 relative z-20">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Transparent Pricing</h2>
+            <p className="text-slate-400 max-w-xl mx-auto leading-relaxed">
+              Choose the plan that fits your study needs. Upgrade anytime to unlock more power.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="bg-[#161b22] border border-white/5 p-8 rounded-[2rem] flex flex-col hover:border-primary/50 transition-all group">
+              <div className="text-primary font-bold text-lg mb-4">Student</div>
+              <div className="text-4xl font-bold text-white mb-6">₹499<span className="text-sm font-normal text-slate-500">/mo</span></div>
+              <ul className="space-y-3 mb-8 flex-1 text-left">
+                <li className="text-slate-400 flex items-center gap-2 text-sm"><CheckCircle2 className="h-4 w-4 text-primary shrink-0" /> 100 Monthly Credits</li>
+                <li className="text-slate-400 flex items-center gap-2 text-sm"><CheckCircle2 className="h-4 w-4 text-primary shrink-0" /> 5,000 Chars / Analysis</li>
+                <li className="text-slate-400 flex items-center gap-2 text-sm"><CheckCircle2 className="h-4 w-4 text-primary shrink-0" /> Standard PDF extraction</li>
+              </ul>
+              <Link to="/signup" className="w-full mt-auto">
+                <Button variant="outline" className="w-full rounded-xl border-white/10 group-hover:border-primary group-hover:bg-primary group-hover:text-white transition-all">Get Started</Button>
+              </Link>
+            </div>
+            <div className="bg-[#1a1525] border-2 border-primary p-8 rounded-[2rem] flex flex-col relative shadow-glow">
+              <div className="absolute top-0 right-8 -translate-y-1/2 bg-primary text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Popular</div>
+              <div className="text-primary font-bold text-lg mb-4">Standard</div>
+              <div className="text-4xl font-bold text-white mb-6">₹999<span className="text-sm font-normal text-slate-500">/mo</span></div>
+              <ul className="space-y-3 mb-8 flex-1 text-left">
+                <li className="text-slate-300 flex items-center gap-2 text-sm"><Zap className="h-4 w-4 text-primary shrink-0" /> 500 Monthly Credits</li>
+                <li className="text-slate-300 flex items-center gap-2 text-sm"><CheckCircle2 className="h-4 w-4 text-primary shrink-0" /> 20,000 Chars / Analysis</li>
+                <li className="text-slate-300 flex items-center gap-2 text-sm"><CheckCircle2 className="h-4 w-4 text-primary shrink-0" /> Priority Processing</li>
+                <li className="text-slate-300 flex items-center gap-2 text-sm"><CheckCircle2 className="h-4 w-4 text-primary shrink-0" /> Advanced Analytics</li>
+              </ul>
+              <Link to="/signup" className="w-full mt-auto">
+                <Button className="w-full rounded-xl bg-primary text-white hover:bg-primary/90">Get Started</Button>
+              </Link>
+            </div>
+            <div className="bg-[#161b22] border border-white/5 p-8 rounded-[2rem] flex flex-col hover:border-primary/50 transition-all group">
+              <div className="text-primary font-bold text-lg mb-4">Custom</div>
+              <div className="text-4xl font-bold text-white mb-6">₹2499<span className="text-sm font-normal text-slate-500">/mo</span></div>
+              <ul className="space-y-3 mb-8 flex-1 text-left">
+                <li className="text-slate-400 flex items-center gap-2 text-sm"><CheckCircle2 className="h-4 w-4 text-primary shrink-0" /> 2000 Monthly Credits</li>
+                <li className="text-slate-400 flex items-center gap-2 text-sm"><CheckCircle2 className="h-4 w-4 text-primary shrink-0" /> 100,000 Chars / Analysis</li>
+                <li className="text-slate-400 flex items-center gap-2 text-sm"><CheckCircle2 className="h-4 w-4 text-primary shrink-0" /> API Access</li>
+                <li className="text-slate-400 flex items-center gap-2 text-sm"><CheckCircle2 className="h-4 w-4 text-primary shrink-0" /> 24/7 Dedicated Support</li>
+              </ul>
+              <Link to="/signup" className="w-full mt-auto">
+                <Button variant="outline" className="w-full rounded-xl border-white/10 group-hover:border-primary group-hover:bg-primary group-hover:text-white transition-all">Contact Sales</Button>
+              </Link>
             </div>
           </div>
         </div>
@@ -285,7 +345,7 @@ export default function Index() {
 
       <footer className="w-full border-t border-white/5 py-8 bg-[#090b0f] text-center relative z-20 mt-auto">
         <p className="text-slate-500 text-sm flex items-center justify-center gap-2">
-          &copy; {new Date().getFullYear()} SmartStudy. Made with <Zap className="h-4 w-4 text-primary" /> by aswin
+          &copy; {new Date().getFullYear()} SmartStudy. A <span className="text-primary font-bold">Byte blazers</span> production.
         </p>
       </footer>
     </div>

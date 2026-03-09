@@ -62,7 +62,7 @@ export default function SignUp() {
       password: form.password,
       options: {
         data: { full_name: form.fullName, mobile: form.mobile },
-        emailRedirectTo: window.location.origin + "/signin",
+        emailRedirectTo: `${window.location.origin}/signin`,
       },
     });
 
@@ -105,7 +105,7 @@ export default function SignUp() {
           <div className="bg-primary/20 border border-primary/30 rounded-xl p-2.5">
             <BookOpen className="h-6 w-6 text-primary" />
           </div>
-          <span className="font-heading text-2xl font-bold">SmartStudy</span>
+          <span className="font-heading text-2xl font-bold">SmartStudy <span className="text-sm text-primary/70 font-medium ml-1">by Byte blazers</span></span>
         </div>
 
         <Card className="glass shadow-glow border-white/10">

@@ -12,8 +12,8 @@ const plans = [
         description: "Perfect for high school and early college students.",
         icon: Sparkles,
         features: [
-            "100 Credits per month",
-            "Basic text analysis (up to 5,000 chars)",
+            "100 Monthly Credits",
+            "Text analysis up to 5,000 chars",
             "Standard PDF extraction",
             "Email support",
         ],
@@ -27,8 +27,8 @@ const plans = [
         description: "Ideal for heavy learners and university students.",
         icon: Zap,
         features: [
-            "500 Credits per month",
-            "Advanced text analysis (up to 20,000 chars)",
+            "500 Monthly Credits",
+            "Text analysis up to 20,000 chars",
             "Priority PDF extraction & formatting",
             "Priority email support",
             "Detailed Bloom's Taxonomy breakdown",
@@ -44,8 +44,8 @@ const plans = [
         description: "For institutions, study groups, and power users.",
         icon: Building,
         features: [
-            "2000 Credits per month",
-            "Unlimited text analysis length",
+            "2000 Monthly Credits",
+            "Text analysis up to 100,000 chars",
             "Batch PDF processing",
             "24/7 dedicated support",
             "Custom analytics & reporting",
@@ -137,8 +137,8 @@ export default function Plans() {
                                     <Button
                                         onClick={() => handleSelectPlan(plan.name)}
                                         className={`w-full h-12 text-base font-bold transition-all hover:scale-105 ${plan.popular
-                                                ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/25"
-                                                : "bg-white/10 hover:bg-white/20 text-white"
+                                            ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/25"
+                                            : "bg-white/10 hover:bg-white/20 text-white"
                                             }`}
                                     >
                                         Select {plan.name}

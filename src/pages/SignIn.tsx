@@ -38,13 +38,13 @@ export default function SignIn() {
     <div className="min-h-screen flex items-center justify-center bg-background p-4 relative overflow-hidden">
       {/* Background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-primary/10 rounded-full blur-[100px] pointer-events-none" />
-      
+
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md relative z-10">
         <div className="flex items-center justify-center gap-3 mb-8">
           <div className="bg-primary/20 border border-primary/30 rounded-xl p-2.5">
             <BookOpen className="h-6 w-6 text-primary" />
           </div>
-          <span className="font-heading text-2xl font-bold">SmartStudy</span>
+          <span className="font-heading text-2xl font-bold">SmartStudy <span className="text-sm text-primary/70 font-medium ml-1">by Byte blazers</span></span>
         </div>
 
         <Card className="glass shadow-glow border-white/10">

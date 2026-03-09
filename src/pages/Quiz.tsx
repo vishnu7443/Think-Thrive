@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -29,7 +29,10 @@ interface QuestionFeedback {
 
 export default function Quiz() {
   const { sessionId } = useParams();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const numQuestions = searchParams.get("num") || "10";
+  const difficulty = searchParams.get("diff") || "Intermediate";
   const [questions, setQuestions] = useState<Question[]>([]);
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [loading, setLoading] = useState(true);
@@ -55,10 +58,15 @@ export default function Quiz() {
           content: session.content_text,
           bloomAnalysis: session.bloom_analysis,
           type: "questions",
+          numQuestions,
+          difficulty,
         },
       });
 
       if (error) throw error;
+      if (!data.questions || data.questions.length === 0) {
+        throw new Error("AI failed to generate questions. Please try again.");
+      }
       setQuestions(data.questions);
     } catch (err: any) {
       toast.error(err.message || "Failed to generate questions");
@@ -114,10 +122,28 @@ export default function Quiz() {
       <AppLayout>
         <div className="flex flex-col items-center justify-center py-20 gap-4">
           <Loader2 className="h-10 w-10 animate-spin text-primary" />
-          <p className="text-muted-foreground font-heading text-lg">Generating questions from your content...</p>
+          <p className="text-muted-foreground font-heading text-lg text-center px-4">
+            Generating {numQuestions} {difficulty} questions from your content...
+          </p>
+          <p className="text-xs text-muted-foreground">(This may take a minute for larger question counts)</p>
         </div>
       </AppLayout>
     );
+  }
+
+  if (questions.length === 0) {
+    return (
+      <AppLayout>
+        <div className="flex flex-col items-center justify-center py-20 gap-4 text-center">
+          <XCircle className="h-12 w-12 text-destructive opacity-50" />
+          <h2 className="text-2xl font-bold font-heading">Failed to load questions</h2>
+          <p className="text-muted-foreground max-w-md">There was an issue generating your quiz. This can happen with very large requests.</p>
+          <Button onClick={generateQuestions} className="mt-4 bg-primary hover:bg-primary/90">
+            Retry Generation
+          </Button>
+        </div>
+      </AppLayout>
+    )
   }
 
   return (

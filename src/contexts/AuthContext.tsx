@@ -9,6 +9,7 @@ interface AuthContextType {
   signOut: () => Promise<void>;
   credits: number;
   currentPlan: string;
+  maxChars: number;
   setPlan: (plan: string) => void;
   deductCredits: (amount: number) => boolean;
 }
@@ -20,6 +21,7 @@ const AuthContext = createContext<AuthContextType>({
   signOut: async () => { },
   credits: 20,
   currentPlan: "Free Plan",
+  maxChars: 2000,
   setPlan: () => { },
   deductCredits: () => false,
 });
@@ -32,6 +34,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
   const [credits, setCredits] = useState(20);
   const [currentPlan, setCurrentPlan] = useState("Free Plan");
+  const [maxChars, setMaxChars] = useState(2000);
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
@@ -53,14 +56,25 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signOut = async () => {
     await supabase.auth.signOut();
+    localStorage.clear(); // Clear any local state
+    window.location.href = "/"; // Force redirect to home and reload state
   };
 
   const setPlan = (plan: string) => {
     setCurrentPlan(plan);
     // Give some bonus credits on plan change for demo purposes
-    if (plan === "Student Plan") setCredits((prev) => prev + 100);
-    else if (plan === "Standard Plan") setCredits((prev) => prev + 500);
-    else if (plan === "Custom Plan") setCredits((prev) => prev + 2000);
+    if (plan === "Student Plan") {
+      setCredits((prev) => prev + 100);
+      setMaxChars(5000);
+    } else if (plan === "Standard Plan") {
+      setCredits((prev) => prev + 500);
+      setMaxChars(20000);
+    } else if (plan === "Custom Plan") {
+      setCredits((prev) => prev + 2000);
+      setMaxChars(100000);
+    } else {
+      setMaxChars(2000);
+    }
   };
 
   const deductCredits = (amount: number) => {
@@ -72,7 +86,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, session, loading, signOut, credits, currentPlan, setPlan, deductCredits }}>
+    <AuthContext.Provider value={{ user, session, loading, signOut, credits, currentPlan, maxChars, setPlan, deductCredits }}>
       {children}
     </AuthContext.Provider>
   );
